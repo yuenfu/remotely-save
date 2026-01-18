@@ -257,6 +257,9 @@
   "settings_webdav_connect_fail": "无法连接上 Webdav 服务器。（可能是地址/账号/密码/鉴权类型等错误。）",
   "settings_webdav_connect_fail_withcors": "无法连接上 Webdav 服务器。（可能是地址/账号/密码/鉴权类型/CORS 等错误。）",
 
+  "settings_webdav_unsafemobilesslbypass": "绕过 SSL/协议 问题（实验性）",
+  "settings_webdav_unsafemobilesslbypass_desc": "使用系统 WebView 的 fetch API 而非 Obsidian 的 requestUrl。这可以通过使用更新的 WebView 网络栈来解决 Android 7 等旧设备上的 SSL 握手失败问题。警告：如果您的服务器不允许 CORS，这可能会导致 CORS 错误。",
+
   "settings_webdis": "Webdis 设置",
   "settings_webdis_disclaimer1": "声明：此插件不是 Redis® Ltd 或 Redis® 软件或 Wedis 的官方产品。Redis 是 Redis Ltd 的注册商标。",
   "settings_webdis_disclaimer2": "声明：您所输入的信息存储于本地。其它有害的或者出错的插件，是有可能读取到这些信息的。如果您发现了 Webdis 服务器有不符合预期的访问，请立刻修改用户名和密码。",

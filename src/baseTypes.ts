@@ -101,6 +101,11 @@ export interface WebdavConfig {
   customHeaders?: string;
 
   /**
+   * experimental, mainly for Android 7 SSL issue
+   */
+  unsafeMobileSSLBypass?: boolean;
+
+  /**
    * @deprecated
    */
   manualRecursive: boolean; // deprecated in 0.3.6, use depth

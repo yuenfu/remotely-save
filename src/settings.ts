@@ -1659,6 +1659,30 @@ export class RemotelySaveSettingTab extends PluginSettingTab {
         textArea.inputEl.addClass("webdav-customheaders-textarea");
       });
 
+    new Setting(webdavDiv)
+      .setName(t("settings_webdav_unsafemobilesslbypass"))
+      .setDesc(t("settings_webdav_unsafemobilesslbypass_desc"))
+      .addDropdown((dropdown) => {
+        dropdown
+          .addOption("enable", t("enable"))
+          .addOption("disable", t("disable"));
+
+        dropdown
+          .setValue(
+            this.plugin.settings.webdav.unsafeMobileSSLBypass
+              ? "enable"
+              : "disable"
+          )
+          .onChange(async (val) => {
+            if (val === "enable") {
+              this.plugin.settings.webdav.unsafeMobileSSLBypass = true;
+            } else {
+              this.plugin.settings.webdav.unsafeMobileSSLBypass = false;
+            }
+            await this.plugin.saveSettings();
+          });
+      });
+
     let newWebdavRemoteBaseDir =
       this.plugin.settings.webdav.remoteBaseDir || "";
     new Setting(webdavDiv)

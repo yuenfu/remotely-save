@@ -61,6 +61,23 @@ if (VALID_REQURL) {
       // console.debug(`headers: ${JSON.stringify(retractedHeaders, null, 2)}`);
       // console.debug(`reqContentType: ${reqContentType}`);
 
+      // check if we need to bypass requestUrl
+      if (
+        options.headers &&
+        options.headers["X-Remotely-Save-Bypass-ReqUrl"] === "true"
+      ) {
+        // use native fetch
+        // console.debug(`using native fetch for ${options.url}`);
+        const headers = { ...options.headers };
+        delete headers["X-Remotely-Save-Bypass-ReqUrl"];
+        const init = {
+          method: options.method,
+          headers: headers,
+          body: options.data as BodyInit,
+        };
+        return fetch(options.url, init);
+      }
+
       const p: RequestUrlParam = {
         url: options.url,
         method: options.method,
@@ -150,6 +167,7 @@ export const DEFAULT_WEBDAV_CONFIG = {
   manualRecursive: true,
   depth: "manual_1",
   remoteBaseDir: "",
+  unsafeMobileSSLBypass: false,
 } as WebdavConfig;
 
 const getWebdavPath = (fileOrFolderPath: string, remoteBaseDir: string) => {
@@ -296,7 +314,10 @@ export class FakeFsWebdav extends FakeFs {
     const customHeaders = parseCustomHeaders(
       this.webdavConfig.customHeaders ?? ""
     );
-    const headers = { ...cacheHeader, ...customHeaders };
+    let headers = { ...cacheHeader, ...customHeaders };
+    if (this.webdavConfig.unsafeMobileSSLBypass) {
+      headers = { ...headers, "X-Remotely-Save-Bypass-ReqUrl": "true" };
+    }
 
     if (
       this.webdavConfig.username !== "" &&
